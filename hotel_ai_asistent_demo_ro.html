@@ -1,0 +1,257 @@
+
+<!DOCTYPE html>
+<html lang="ro">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Asistent AI Hotel — Demo (Alliance AI)</title>
+  <style>
+    :root{
+      --bg:#0b0b0d;
+      --card:#151518;
+      --text:#eaeaea;
+      --muted:#a9a9b3;
+      --accent:#59a7ff;
+      --accent-2:#87d870;
+      --danger:#ff6b6b;
+      --shadow: 0 10px 30px rgba(0,0,0,.35);
+      --radius:18px;
+    }
+    *{box-sizing:border-box}
+    body{
+      margin:0; background:linear-gradient(180deg,#0b0b0d 0%, #0f1116 100%);
+      color:var(--text); font-family:Inter,system-ui,-apple-system,Segoe UI,Roboto,Ubuntu,Cantarell,Noto Sans,sans-serif;
+      min-height:100vh; display:flex; align-items:center; justify-content:center; padding:24px;
+    }
+    .wrap{max-width:1100px; width:100%; display:grid; grid-template-columns: 380px 1fr; gap:24px;}
+    @media (max-width: 900px){ .wrap{grid-template-columns: 1fr;} }
+    .card{
+      background:var(--card); border:1px solid #24262d; border-radius:var(--radius); box-shadow:var(--shadow);
+    }
+    .left{padding:22px;}
+    .logo{
+      font-weight:800; letter-spacing:.2px; font-size:24px; margin-bottom:6px;
+    }
+    .badge{display:inline-block; padding:4px 8px; border-radius:999px; background:#0e1a2b; color:#bcd9ff; font-size:12px; border:1px solid #1a2941}
+    .sub{color:var(--muted); margin-top:6px; font-size:14px}
+    .cta{margin-top:14px; display:flex; gap:8px; flex-wrap:wrap}
+    .btn{
+      border:1px solid #2a2d36; background:#111317; color:var(--text); padding:10px 14px; border-radius:12px; cursor:pointer;
+      transition:.2s; font-weight:600;
+    }
+    .btn:hover{transform:translateY(-1px); border-color:#3a3f4b}
+    .btn.primary{background:linear-gradient(135deg,#2d6bff,#6ba6ff); border-color:#2d6bff}
+    .btn.success{background:linear-gradient(135deg,#2aa84a,#6ed27e); border-color:#2aa84a}
+    .divider{height:1px; background:#24262d; margin:16px 0}
+    ul {margin: 0 0 0 18px; padding: 0;}
+    li {margin:6px 0; color:#cdd3df;}
+    .chiprow{display:flex; flex-wrap:wrap; gap:8px; margin-top:10px}
+    .chip{padding:8px 10px; border:1px solid #2a2d36; border-radius:999px; font-size:13px; color:#cfd5e3; cursor:pointer}
+    .chip:hover{border-color:#3b4150}
+    .right{display:flex; flex-direction:column}
+    .chat{flex:1; display:flex; flex-direction:column; overflow:hidden}
+    .chat-header{padding:18px 18px; border-bottom:1px solid #24262d; display:flex; align-items:center; gap:12px}
+    .status-dot{width:10px; height:10px; background:var(--accent-2); border-radius:50%; box-shadow:0 0 12px rgba(135,216,112,.7)}
+    .chat-title{font-weight:700}
+    .msgs{padding:18px; overflow:auto; display:flex; flex-direction:column; gap:12px}
+    .msg{max-width:80%; padding:12px 14px; border-radius:14px; line-height:1.35}
+    .bot{align-self:flex-start; background:#0f1320; border:1px solid #1f2640}
+    .you{align-self:flex-end; background:#1b1e26; border:1px solid #2b2f3a}
+    .inputbar{display:flex; gap:8px; padding:12px; border-top:1px solid #24262d}
+    .inputbar input{flex:1; padding:12px 14px; border-radius:12px; border:1px solid #2a2d36; background:#111317; color:var(--text)}
+    .inputbar button{padding:12px 14px; border-radius:12px; border:1px solid #2d6bff; background:#2d6bff; color:#fff; font-weight:700; cursor:pointer}
+    .lang{margin-left:auto; color:#98a2b3; font-size:13px}
+    .lang select{background:#0f1116; color:#cfd3df; border:1px solid #2a2d36; border-radius:8px; padding:6px 8px}
+    .mini{font-size:12px; color:#98a2b3}
+    a{color:#bcd9ff; text-decoration:none}
+  </style>
+</head>
+<body>
+  <div class="wrap">
+    <div class="card left">
+      <div class="logo">Alliance AI</div>
+      <div class="badge">Automatizări pentru Hoteluri — Demo</div>
+      <p class="sub">Acesta este un <b>demo general</b> de asistent AI tip recepție pentru hoteluri și pensiuni. Încearcă întrebările rapide de mai jos sau scrie una nouă.</p>
+      <div class="divider"></div>
+      <div>
+        <b>Ce poate face:</b>
+        <ul>
+          <li>Prețuri, disponibilitate, check-in/out, mic dejun.</li>
+          <li>Indicații, parcare, atracții din apropiere.</li>
+          <li>Colectează date de contact și oferă link de rezervare.</li>
+        </ul>
+      </div>
+      <div class="divider"></div>
+      <div>
+        <b>Întrebări rapide</b>
+        <div class="chiprow">
+          <div class="chip">Cât costă o cameră dublă?</div>
+          <div class="chip">Aveți mic dejun inclus?</div>
+          <div class="chip">Care sunt orele de check-in/check-out?</div>
+          <div class="chip">Cum pot face o rezervare?</div>
+          <div class="chip">Aveți parcare disponibilă?</div>
+          <div class="chip">Ce atracții sunt aproape?</div>
+        </div>
+      </div>
+      <div class="divider"></div>
+      <div class="mini">
+        Vrei asta pentru hotelul tău? <a href="mailto:allianceai.contact@gmail.com?subject=Demo%20Asistent%20AI%20Hotel&body=Bun%C4%83%20Alliance%20AI%2C%0D%0ASunt%20interesat%20de%20o%20implementare%20personalizat%C4%83%20pentru%20proprietatea%20noastr%C4%83.">Cere o implementare</a> — se instalează în ~1 zi.
+      </div>
+    </div>
+
+    <div class="card right">
+      <div class="chat">
+        <div class="chat-header">
+          <div class="status-dot"></div>
+          <div class="chat-title">Asistent AI Hotel</div>
+          <div class="lang">
+            <label for="langSel">Limbă:</label>
+            <select id="langSel">
+              <option value="ro" selected>Română</option>
+              <option value="en">English</option>
+            </select>
+          </div>
+        </div>
+        <div class="msgs" id="msgs"></div>
+        <div class="inputbar">
+          <input id="input" placeholder="Scrie întrebarea ta…" autocomplete="off"/>
+          <button id="send">Trimite</button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+<script>
+const msgs = document.getElementById('msgs');
+const input = document.getElementById('input');
+const sendBtn = document.getElementById('send');
+const chips = document.querySelectorAll('.chip');
+const langSel = document.getElementById('langSel');
+
+const T = {
+  en: {
+    hello: "Hi! I'm your hotel assistant. Ask me about rooms, check-in, breakfast, parking or attractions. I can also send a booking link.",
+    typing: "Assistant is typing…",
+    fallback: "I can help with prices, check-in/out, breakfast, parking, booking and nearby attractions. Could you rephrase that?",
+    booking_cta: "Would you like me to send a booking link?",
+    ask_name: "Great! What's your name?",
+    ask_email: "Thanks, {name}. What's the best email to send your booking info?",
+    final: "Done. I've sent a sample booking link to your email. (Demo mode)",
+  },
+  ro: {
+    hello: "Salut! Sunt asistentul hotelului. Întreabă-mă despre prețuri, check-in, mic dejun, parcare sau atracții. Pot trimite și link de rezervare.",
+    typing: "Asistentul scrie…",
+    fallback: "Te pot ajuta cu prețuri, check-in/out, mic dejun, parcare, rezervări și atracții din apropiere. Poți reformula?",
+    booking_cta: "Vrei să-ți trimit un link de rezervare?",
+    ask_name: "Super! Care este numele tău?",
+    ask_email: "Mulțumesc, {name}. Care este emailul la care să trimit detaliile?",
+    final: "Gata. Ți-am trimis un link de rezervare de test. (Mod demo)",
+  }
+};
+
+let state = { lang: 'ro', lead: {name:null, email:null} };
+
+function addMsg(text, who='bot'){
+  const el = document.createElement('div');
+  el.className = `msg ${who==='bot'?'bot':'you'}`;
+  el.innerHTML = text;
+  msgs.appendChild(el);
+  msgs.scrollTop = msgs.scrollHeight;
+}
+
+function sleep(ms){ return new Promise(r=>setTimeout(r,ms)); }
+
+function setLang(l){
+  state.lang = l;
+  msgs.innerHTML = '';
+  addMsg(T[l].hello, 'bot');
+}
+setLang(state.lang);
+
+langSel.addEventListener('change', (e)=> setLang(e.target.value));
+
+chips.forEach(c=> c.addEventListener('click', ()=>{
+  input.value = c.textContent;
+  handleSend();
+}));
+
+sendBtn.addEventListener('click', handleSend);
+input.addEventListener('keydown', (e)=>{ if(e.key==='Enter') handleSend(); });
+
+function normalize(s){ return s.toLowerCase(); }
+
+async function handleSend(){
+  const q = input.value.trim();
+  if(!q) return;
+  addMsg(q, 'you');
+  input.value='';
+
+  const lang = state.lang;
+  addMsg(`<span class="mini">${T[lang].typing}</span>`, 'bot');
+  await sleep(500);
+  msgs.lastChild.remove();
+
+  const a = answer(q, lang);
+  addMsg(a, 'bot');
+}
+
+function answer(q, lang){
+  const s = normalize(q);
+  const l = lang;
+  // RO intents
+  if(l==='ro'){
+    if(/pre.t|camer.|dubl.|noapte|costa/.test(s)){
+      return `Prețurile pentru camera dublă pornesc de la <b>120€ / noapte</b>, în funcție de sezon. Mic dejun inclus. ${T[l].booking_cta}`;
+    }
+    if(/check.?in|check.?out|ora|program/.test(s)){
+      return `Check-in de la <b>14:00</b> • Check-out până la <b>11:00</b>.`;
+    }
+    if(/mic dejun|bufet|breakfast/.test(s)){
+      return `Da — mic dejun tip bufet <b>07:00–10:00</b>, inclus la majoritatea tarifelor.`;
+    }
+    if(/parcare|parking/.test(s)){
+      return `Parcare gratuită în incintă, în funcție de disponibilitate. Încărcare pentru mașini electrice la cerere.`;
+    }
+    if(/atrac.tii|aproape|obiective|zona/.test(s)){
+      return `Aproape: trasee de coastă, o cascadă locală, plaja cu nisip negru și muzeul orașului. Îți pot trimite un mini‑ghid.`;
+    }
+    if(/rezerv|book/.test(s)){
+      return `Poți rezerva pe site, pe Booking.com sau prin telefon/WhatsApp. ${T[l].booking_cta}`;
+    }
+  }
+  // EN intents
+  if(l==='en'){
+    if(/price|cost|room|double/.test(s)){
+      return `Prices for double rooms start at <b>€120/night</b> depending on season. Breakfast included. ${T[l].booking_cta}`;
+    }
+    if(/check.?in|check.?out|hours/.test(s)){
+      return `Check-in from <b>14:00</b> • Check-out until <b>11:00</b>.`;
+    }
+    if(/breakfast/.test(s)){
+      return `Yes — buffet breakfast <b>07:00–10:00</b>, included with most rates.`;
+    }
+    if(/park/.test(s)){
+      return `Free outdoor parking on site, subject to availability. EV charging on request.`;
+    }
+    if(/attract|nearby|around/.test(s)){
+      return `Popular nearby: coastal trails, local waterfall, black-sand beach and town museum. I can send a mini guide if you like.`;
+    }
+    if(/book|reserve/.test(s)){
+      return `You can book via our website, Booking.com or by phone/WhatsApp. ${T[l].booking_cta}`;
+    }
+  }
+  // Lead capture (both langs)
+  if(/name is|my name|numele meu|ma cheama|numele/.test(s)){
+    const name = s.replace(/.*name is|my name is|numele meu este|m[ăa] cheam[ăa]/,'').trim();
+    state.lead.name = name || (l==='ro' ? 'Oaspete' : 'Guest');
+    return T[l].ask_email.replace('{name}', state.lead.name);
+  }
+  if(/@/.test(s)){
+    state.lead.email = s.match(/[^\s]+@[^\s]+/g)?.[0] || s;
+    return T[l].final + ` <span class="mini">(${state.lead.name|| (l==='ro'?'Oaspete':'Guest')} · ${state.lead.email})</span>`;
+  }
+  return T[l].fallback;
+}
+</script>
+</body>
+</html>
